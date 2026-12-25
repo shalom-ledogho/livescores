@@ -2,7 +2,7 @@
 .env
 
 # Virtual environment
-# myenv/
+myenv/
 
 
 # git rm --cached app/.env
