@@ -1,7 +1,15 @@
-from fastapi import FastAPI, Path
+from fastapi import FastAPI
+
+from app.routers import matches
+
 
 app = FastAPI()
 
-@app.get('/')
-async def token_gen():
-    return "hello"
+
+app.include_router(matches.router)
+
+
+@app.get("/")
+async def home():
+
+    return {"message": "LiveScore API"}
