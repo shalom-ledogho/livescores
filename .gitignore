@@ -2,7 +2,7 @@
 .env
 
 # Virtual environment
-myenv/
+# myenv/
 
 # Python cache
 __pycache__/
