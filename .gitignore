@@ -1,6 +1,5 @@
 # Environment variables
 .env
-app/.env
 
 # Virtual environment
 myenv/
