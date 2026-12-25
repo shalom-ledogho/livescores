@@ -3,7 +3,11 @@ import httpx
 from app.config import settings
 
 
-BASE_URL = "https://api.sportmonks.com/v3/football"
+# BASE_URL = "https://api.sportmonks.com/v3/football"
+
+date = "2026-12-20"
+
+BASE_URL = f"https://api.sportmonks.com/v3/football/fixtures/date/{date}"
 
 
 async def get_live_matches():
