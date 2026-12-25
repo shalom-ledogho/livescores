@@ -4,6 +4,9 @@
 # Virtual environment
 # myenv/
 
+
+# git rm --cached app/.env
+
 # Python cache
 __pycache__/
 *.pyc
