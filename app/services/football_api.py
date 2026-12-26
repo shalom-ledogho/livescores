@@ -13,6 +13,8 @@ base_url = "https://api.sportmonks.com/v3/football"
 
 async def get_all_leagues(url, params):
     response = requests.get(url, params=params)
+
+    response.raise_for_status()
     
     return response.json()
 
