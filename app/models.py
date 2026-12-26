@@ -1,3 +1,4 @@
+from sqlalchemy import Column, JSON
 from sqlmodel import SQLModel, Field
 import uuid
 from uuid import UUID
@@ -26,3 +27,8 @@ class Match(SQLModel, table=True):
     status: str
 
     minute: int | None = None
+
+    events: list = Field(
+        default_factory=list,
+        sa_column=Column(JSON)
+    )

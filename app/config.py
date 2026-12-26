@@ -11,6 +11,7 @@ class Settings(BaseSettings):
 
     SPORTMONKS_API_TOKEN: str
     DATABASE_URL: str
+    REDIS_URL: str
 
     model_config = SettingsConfigDict(env_file=env_file_path, extra = "ignore")
         
