@@ -10,7 +10,7 @@ router = APIRouter()
 
 @router.get("/leagues")
 async def get_leagues():
-    url = "https://api.sportmonks.com/v3/football/fixtures/"
+    url = "https://api.sportmonks.com/v3/football/leagues"
 
     params = {
         "api_token": settings.SPORTMONKS_API_TOKEN
