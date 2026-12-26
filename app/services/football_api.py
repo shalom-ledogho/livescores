@@ -1,4 +1,5 @@
 import httpx
+import requests
 
 from app.config import settings
 
@@ -8,6 +9,12 @@ from app.config import settings
 date = "2026-12-20"
 
 base_url = "https://api.sportmonks.com/v3/football"
+
+
+async def get_all_leagues(url, params):
+    response = requests.get(url, params=params)
+    
+    return response.json()
 
 
 async def get_live_matches():
