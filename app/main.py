@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.routers import matches, leagues, teams
+from app.routers import matches, leagues, teams, players
 
 
 app = FastAPI()
@@ -9,6 +9,7 @@ app = FastAPI()
 app.include_router(matches.router)
 app.include_router(leagues.router)
 app.include_router(teams.router)
+app.include_router(players.router)
 
 
 @app.get("/")

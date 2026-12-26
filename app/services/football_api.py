@@ -18,7 +18,14 @@ async def get_all_leagues(url, params):
     
     return response.json()
 
-async def get_all_teas(url, params):
+async def get_all_teams(url, params):
+    response = requests.get(url, params=params)
+
+    response.raise_for_status()
+    
+    return response.json()
+
+async def get_all_players(url, params):
     response = requests.get(url, params=params)
 
     response.raise_for_status()
