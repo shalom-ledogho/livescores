@@ -18,6 +18,8 @@ result = response.json()
 
 leagues = set()
 
+print("result:", result)
+
 for fixture in result.get("data", []):
     print("\nMatch:", fixture.get("name"))
     print("Date:", fixture.get("starting_at"))
