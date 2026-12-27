@@ -12,15 +12,8 @@ router = APIRouter(
 
 @router.get("/live")
 async def live_matches():
-    endpoint = f"https://api.sportmonks.com/v3/football/livescores/inplay"
-
-    params = {
-            "include": "participants;scores;events;state",
-            "api_token": settings.SPORTMONKS_API_TOKEN
-        }
     try:
-
-        matches = await get_live_matches(url = endpoint, params = params)
+        matches = await get_live_matches()
 
         return matches
 
