@@ -18,7 +18,9 @@ result = response.json()
 
 leagues = set()
 
-print("result:", result)
+import json
+
+print("result:", json.dumps(result, indent = 2))
 
 for fixture in result.get("data", []):
     print("\nMatch:", fixture.get("name"))
