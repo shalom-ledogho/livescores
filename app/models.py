@@ -32,3 +32,4 @@ class Match(SQLModel, table=True):
         default_factory=list,
         sa_column=Column(JSON)
     )
+    
