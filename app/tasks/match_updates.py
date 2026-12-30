@@ -81,45 +81,48 @@ def extract_match_data(fixture: dict):
 @celery_app.task(
     name="app.tasks.match_updates.update_live_matches"
 )
-def update_live_matches(database: Database):
+def update_live_matches():
 
     response = get_live_matches()
+
+    print("Response type:", type(response))
+    print("Response:", response)
 
     fixtures = response.get("data", [])
 
     processed_matches = []
 
-    # with Session(engine) as session:
+    with Session(engine) as session:
 
-    for fixture in fixtures:
+        for fixture in fixtures:
 
-        data = extract_match_data(fixture)
+            data = extract_match_data(fixture)
 
-        statement = select(Match).where(
-            Match.external_id == data["external_id"]
-        )
+            statement = select(Match).where(
+                Match.external_id == data["external_id"]
+            )
 
-        existing_match = database.exec(
-            statement
-        ).first()
+            existing_match = session.exec(
+                statement
+            ).first()
 
-        if existing_match:
+            if existing_match:
 
-            for key, value in data.items():
+                for key, value in data.items():
 
-                if key != "external_id":
+                    if key != "external_id":
 
-                    setattr(existing_match, key, value)
+                        setattr(existing_match, key, value)
 
-        else:
+            else:
 
-            new_match = Match(**data)
+                new_match = Match(**data)
 
-            database.add(new_match)
+                session.add(new_match)
 
-        processed_matches.append(data)
+            processed_matches.append(data)
 
-    database.commit()
+        session.commit()
 
     # Update Redis cache
 
