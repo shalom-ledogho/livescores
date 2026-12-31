@@ -11,7 +11,7 @@ router = APIRouter()
 @router.get("/leagues")
 async def get_leagues():
     
-    leagues = await get_all_leagues()
+    leagues = get_all_leagues()
 
     return {"leagues": leagues}
 

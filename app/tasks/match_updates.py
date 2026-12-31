@@ -6,7 +6,7 @@ from sqlmodel import Session, select
 
 from app.celery_app import celery_app
 
-from app.database import Database, engine
+from app.database import engine
 
 from app.models import Match
 

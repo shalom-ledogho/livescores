@@ -45,7 +45,8 @@ celery_app = Celery(
     include=[
         "app.tasks.match_updates",
         "app.tasks.league_updates",
-        "app.tasks.team_updates"
+        "app.tasks.team_updates",
+        "app.tasks.season_sync",
     ]
 )
 

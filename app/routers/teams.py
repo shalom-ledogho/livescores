@@ -11,7 +11,7 @@ router = APIRouter()
 @router.get("/teams")
 async def get_teams():
     
-    teams = await get_all_teams()
+    teams = get_all_teams()
 
     return {"teams": teams}
 

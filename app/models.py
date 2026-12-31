@@ -1,6 +1,6 @@
 import uuid
 
-from datetime import datetime
+from datetime import datetime, date
 
 from sqlalchemy import Column, JSON
 from sqlmodel import SQLModel, Field
@@ -46,6 +46,37 @@ class Team(SQLModel, table=True):
     image_path: str | None = None
 
 
+class Season(SQLModel, table=True):
+    __tablename__ = "seasons"
+
+    id: uuid.UUID = Field(
+        default_factory=uuid.uuid4,
+        primary_key=True
+    )
+
+    external_id: int = Field(
+        unique=True,
+        index=True
+    )
+
+    league_id: int = Field(
+        foreign_key="leagues.external_id",
+        index=True
+    )
+
+    name: str
+
+    starting_at: date | None = None
+
+    ending_at: date | None = None
+
+    is_current: bool = False
+
+    finished: bool = False
+
+    pending: bool = False
+
+
 class Match(SQLModel, table=True):
     __tablename__ = "matches"
 
@@ -59,10 +90,13 @@ class Match(SQLModel, table=True):
         index=True
     )
 
-    season_id: int = Field(index=True)
-
     league_id: int = Field(
         foreign_key="leagues.external_id"
+    )
+
+    season_id: int = Field(
+        foreign_key="seasons.external_id",
+        index=True
     )
 
     home_team_id: int = Field(
