@@ -109,9 +109,11 @@ class Match(SQLModel, table=True):
 
     starting_at: datetime
 
-    home_score: int = 0
+    home_score: int | None = None
 
-    away_score: int = 0
+    away_score: int | None = None
+
+    state_id: int
 
     status: str
 
