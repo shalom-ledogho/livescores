@@ -47,6 +47,7 @@ celery_app = Celery(
         "app.tasks.league_updates",
         "app.tasks.team_updates",
         "app.tasks.season_sync",
+        "app.tasks.fixture_sync",
     ]
 )
 
